@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الإبداع التعليمية - Al-Ebad Learning Platform</title>
+    <meta name="description" content="منصة تعليمية متكاملة لإدارة المحتوى والطلاب">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&family=Harmattan:wght@400;500;600;700&family=Almarai:wght@300;400;500;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Lateef:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+<body>
+    <!-- صفحة التحميل -->
+    <div id="pageLoader" class="page-loader">
+        <div class="logo">🎓</div>
+        <div class="loading-spinner-lg"></div>
+        <p class="loading-text">جاري تحميل منصة الإبداع...</p>
+    </div>
+
+    <!-- شاشة الدخول والتسجيل -->
+    <div id="authSection" class="auth-container">
+        <div class="auth-wrapper">
+            <div class="auth-image">
+                <div class="auth-image-content">
+                    <div class="logo-icon">🎓</div>
+                    <h1>منصة الإبداع التعليمية</h1>
+                    <p>طريقك نحو التميز والمعرفة</p>
+                    <div class="team-hierarchy">
+                        <div class="team-item">
+                            <span class="team-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                    <path d="M8 21h8"></path>
+                                    <path d="M12 17v4"></path>
+                                    <circle cx="12" cy="8" r="3"></circle>
+                                    <circle cx="9" cy="10" r="2"></circle>
+                                    <circle cx="15" cy="10" r="2"></circle>
+                                </svg>
+                            </span>
+                            <div class="team-info">
+                                <span class="team-role">تصميم</span>
+                                <span class="team-name">أ. سوزان كليب</span>
+                            </div>
+                        </div>
+                        <div class="team-item">
+                            <span class="team-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                                    <path d="M2 2l7.586 7.586"></path>
+                                    <circle cx="11" cy="11" r="2"></circle>
+                                    <path d="M12 3v18"></path>
+                                </svg>
+                            </span>
+                            <div class="team-info">
+                                <span class="team-role">منسقة القسم</span>
+                                <span class="team-name">أ. جيهان فراج</span>
+                            </div>
+                        </div>
+                        <div class="team-item">
+                            <span class="team-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 12h14"></path>
+                                    <path d="M12 2v4"></path>
+                                    <path d="M10 2v4"></path>
+                                    <path d="M14 2v4"></path>
+                                </svg>
+                            </span>
+                            <div class="team-info">
+                                <span class="team-role">المديرة المساعدة</span>
+                                <span class="team-name">أ. مردة يوسف بوعلي</span>
+                            </div>
+                        </div>
+                        <div class="team-item">
+                            <span class="team-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 21h18"></path>
+                                    <path d="M5 21V7l7-4 7 4v14"></path>
+                                    <path d="M9 21v-6h6v6"></path>
+                                    <path d="M8 5h8"></path>
+                                    <path d="M8 9h8"></path>
+                                    <path d="M8 13h5"></path>
+                                </svg>
+                            </span>
+                            <div class="team-info">
+                                <span class="team-role">مديرة المدرسة</span>
+                                <span class="team-name">أ. هنادي علي فارس</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-forms">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login" onclick="switchAuthTabDirect('login')">تسجيل الدخول</button>
+                    <button class="tab-btn" data-tab="register" onclick="switchAuthTabDirect('register')">إنشاء حساب</button>
+                </div>
+
+                <!-- نموذج تسجيل الدخول -->
+                <form id="loginForm" class="auth-form active">
+                    <h2>مرحباً بعودتك</h2>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع المستخدم</label>
+                        <select id="loginRole">
+                            <option value="student" selected>طالب</option>
+                            <option value="teacher">معلم</option>
+                            <option value="parent">ولي أمر</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+                    <p class="auth-footer">ليس لديك حساب؟ <a href="#" id="switchToRegister" onclick="switchToRegisterFunc(); return false;">سجل الآن</a></p>
+                </form>
+
+                <!-- نموذج التسجيل -->
+                <form id="registerForm" class="auth-form">
+                    <h2>أنشئ حسابك</h2>
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="registerName" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="registerPassword" placeholder="أنشئ كلمة مرور" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                    </div>
+                    <div class="form-group">
+                        <label>أنت...</label>
+                        <select id="registerRole">
+                            <option value="student" selected>طالب</option>
+                            <option value="teacher">معلم</option>
+                            <option value="parent">ولي أمر</option>
+                        </select>
+                    </div>
+                    <div id="studentCodeContainer" class="form-group hidden">
+                        <label>رمز ابنك/ابنتك</label>
+                        <input type="text" id="registerStudentCode" placeholder="أدخل الرمز الخاص بالطالب">
+                    </div>
+                    <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">إنشاء حساب</button>
+                    <p class="auth-footer">لديك حساب بالفعل؟ <a href="#" id="switchToLogin" onclick="switchToLoginFunc(); return false;">سجل دخولك</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- رأس الصفحة مع معلومات المؤسسة -->
+    <div class="institution-header" id="institutionHeader">
+        <div class="institution-info">
+            <div class="institution-logo">
+                <span class="main-icon">🎓</span>
+                <div class="institution-text">
+                    <h1 class="institution-name">منصة الإبداع التعليمية</h1>
+                    <p class="institution-motto">بناء جيل مبدع ومتميز</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div id="mainApp" class="main-container hidden">
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">الإبداع التعليمية</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <!-- قائمة المعلم -->
+                <div id="teacherNav" class="nav-section hidden">
+                    <a href="#" class="nav-item active" data-section="dashboard">
+                        <span class="nav-icon">🏠</span>
+                        <span>لوحة التحكم</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="lessons">
+                        <span class="nav-icon">📖</span>
+                        <span>إدارة الدروس</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="students">
+                        <span class="nav-icon">👥</span>
+                        <span>الطلاب</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="quizzes">
+                        <span class="nav-icon">📝</span>
+                        <span>الاختبارات</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="mygames">
+                        <span class="nav-icon">🎮</span>
+                        <span>ألعابي التعليمية</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="reports">
+                        <span class="nav-icon">📊</span>
+                        <span>تقارير الطلاب</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="notifications">
+                        <span class="nav-icon">🔔</span>
+                        <span>الإشعارات</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="messages">
+                        <span class="nav-icon">💬</span>
+                        <span>الرسائل</span>
+                    </a>
+                </div>
+                <!-- قائمة الطالب -->
+                <div id="studentNav" class="nav-section hidden">
+                    <a href="#" class="nav-item active" data-section="mylessons">
+                        <span class="nav-icon">📚</span>
+                        <span>دروسي</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="available">
+                        <span class="nav-icon">🌟</span>
+                        <span>الدروس المتاحة</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="studentGames">
+                        <span class="nav-icon">🎮</span>
+                        <span>الألعاب التعليمية</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="myprogress">
+                        <span class="nav-icon">📊</span>
+                        <span>تقييمي</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="reports">
+                        <span class="nav-icon">📈</span>
+                        <span>التقارير</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="notifications">
+                        <span class="nav-icon">🔔</span>
+                        <span>الإشعارات</span>
+                        <span class="badge" id="notificationCount">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="messages">
+                        <span class="nav-icon">💬</span>
+                        <span>الرسائل</span>
+                    </a>
+                </div>
+                <!-- قائمة ولي الأمر -->
+                <div id="parentNav" class="nav-section hidden">
+                    <a href="#" class="nav-item active" data-section="parentDashboard">
+                        <span class="nav-icon">🏠</span>
+                        <span>لوحة التحكم</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="childProgress">
+                        <span class="nav-icon">📊</span>
+                        <span>تقدم الابن/الابنة</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="parentMessages">
+                        <span class="nav-icon">📨</span>
+                        <span>الرسائل</span>
+                        <span class="badge" id="parentMessageCount">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="parentNotifications">
+                        <span class="nav-icon">🔔</span>
+                        <span>الإشعارات</span>
+                        <span class="badge" id="parentNotificationCount">0</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">المستخدم</span>
+                        <span class="user-role" id="userRole">--</span>
+                    </div>
+                </div>
+                <button class="btn btn-logout" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>تسجيل خروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- رأس الصفحة -->
+            <header class="header">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+                <div class="header-actions">
+                    <button class="notification-btn" id="headerNotificationBtn">
+                        🔔
+                        <span class="notification-badge hidden" id="headerNotificationBadge">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- جميع الأقسام يتم تعريفها هنا -->
+
+            <!-- نافذة إضافة/تعديل الدرس -->
+            <div id="lessonModal" class="modal hidden">
+                <div class="modal-content modal-large">
+                    <div class="modal-header">
+                        <div class="modal-header-info">
+                            <h3 id="lessonModalTitle">إضافة درس جديد</h3>
+                            <div id="lessonSaveStatus" class="save-status">
+                                <span class="save-indicator"></span>
+                                <span class="save-text">جاري التحميل...</span>
+                            </div>
+                        </div>
+                        <button class="modal-close" id="closeLessonModal">×</button>
+                    </div>
+                    <form id="lessonForm">
+                        <input type="hidden" id="lessonId">
+                        <div class="form-group">
+                            <label>عنوان الدرس</label>
+                            <input type="text" id="lessonTitle" placeholder="أدخل عنوان الدرس" required>
+                        </div>
+                        <div class="form-group">
+                            <label>وصف مختصر</label>
+                            <input type="text" id="lessonDescription" placeholder="أدخل وصفاً مختصراً">
+                        </div>
+                        <div class="form-group">
+                            <label>محتوى الدرس الكامل</label>
+                            <div id="custom-toolbar" class="ql-toolbar ql-snow">
+                                <!-- شريط الأدوات الكامل -->
+                            </div>
+                            <div id="lessonContentEditor" class="rich-editor-container ql-container ql-snow"></div>
+                            <input type="hidden" id="lessonContent">
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelLessonBtn">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">حفظ الدرس</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- نافذة إنشاء الاختبار -->
+            <div id="quizModal" class="modal hidden">
+                <div class="modal-content modal-large">
+                    <div class="modal-header">
+                        <h3>إنشاء اختبار جديد</h3>
+                        <button class="modal-close" id="closeQuizModal">×</button>
+                    </div>
+                    <form id="quizForm">
+                        <div class="form-group">
+                            <label>عنوان الاختبار</label>
+                            <input type="text" id="quizTitleInput" placeholder="أدخل عنوان الاختبار" required>
+                        </div>
+                        <div class="form-group">
+                            <label>عدد الأسئلة</label>
+                            <select id="questionCount">
+                                <option value="3">3 أسئلة</option>
+                                <option value="5" selected>5 أسئلة</option>
+                                <option value="10">10 أسئلة</option>
+                            </select>
+                        </div>
+                        <div id="questionsContainer"></div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelQuizBtn">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">إنشاء الاختبار</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- نافذة إرسال إشعار -->
+            <div id="notificationModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>إرسال إشعار للطلاب</h3>
+                        <button class="modal-close" id="closeNotificationModal">×</button>
+                    </div>
+                    <form id="notificationForm">
+                        <div class="form-group">
+                            <label>عنوان الإشعار</label>
+                            <input type="text" id="notificationTitle" placeholder="أدخل عنوان الإشعار" required>
+                        </div>
+                        <div class="form-group">
+                            <label>محتوى الإشعار</label>
+                            <textarea id="notificationContent" rows="5" placeholder="أدخل محتوى الإشعار" required></textarea>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelNotificationBtn">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">إرسال الإشعار</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- نافذة إنشاء اختبار متقدم -->
+            <div id="advancedQuizModal" class="quiz-modal hidden">
+                <div class="quiz-modal-content">
+                    <div class="quiz-modal-header">
+                        <h2>📝 إنشاء اختبار متقدم</h2>
+                        <button class="quiz-close" onclick="closeAdvancedQuizModal()">×</button>
+                    </div>
+                    <div class="quiz-modal-body">
+                        <form id="advancedQuizForm">
+                            <div class="quiz-form-header">
+                                <div class="form-group">
+                                    <label>عنوان الاختبار</label>
+                                    <input type="text" id="advancedQuizTitle" class="form-control" placeholder="اكتب عنوان الاختبار..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label>مدة الاختبار (دقيقة)</label>
+                                    <input type="number" id="advancedQuizDuration" class="form-control" value="10" min="1" max="180">
+                                </div>
+                                <div class="form-group">
+                                    <label>عدد الأسئلة</label>
+                                    <input type="number" id="advancedQuestionCount" class="form-control" value="1" min="1" max="50" onchange="generateQuestionEditors()">
+                                </div>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" class="btn btn-secondary" onclick="closeAdvancedQuizModal()">إلغاء</button>
+                                <button type="submit" class="btn btn-primary">حفظ الاختبار</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نافذة الإيموجي -->
+            <div id="emojiModal" class="emoji-modal hidden">
+                <div class="emoji-modal-content">
+                    <div class="emoji-modal-header">
+                        <h3>اختر إيموجي</h3>
+                        <button class="modal-close" onclick="closeEmojiModal()">×</button>
+                    </div>
+                    <div class="emoji-grid">
+                        <!-- أزرار الإيموجي -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- نافذة إنشاء لعبة تعليمية تفاعلية -->
+            <div id="gameCreatorModal" class="game-creator-modal hidden">
+                <div class="game-creator-content">
+                    <div class="game-creator-header">
+                        <h2>🎮 إنشاء لعبة تعليمية جديدة</h2>
+                        <button class="game-creator-close" onclick="closeGameCreator()">×</button>
+                    </div>
+                    <div class="game-creator-body">
+                        <div class="game-creator-section">
+                            <h3>نوع اللعبة</h3>
+                            <div class="game-type-selector">
+                                <div class="game-type-option selected" data-type="quiz" onclick="selectGameType('quiz')">
+                                    <span class="game-type-icon">📝</span>
+                                    <span class="game-type-name">اختيار من متعدد</span>
+                                </div>
+                                <div class="game-type-option" data-type="memory" onclick="selectGameType('memory')">
+                                    <span class="game-type-icon">🧠</span>
+                                    <span class="game-type-name">لعبة الذاكرة</span>
+                                </div>
+                                <div class="game-type-option" data-type="quickquiz" onclick="selectGameType('quickquiz')">
+                                    <span class="game-type-icon">⏱️</span>
+                                    <span class="game-type-name">المسابقة السريعة</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-creator-section">
+                            <h3>معلومات اللعبة</h3>
+                            <div class="form-group">
+                                <label>عنوان اللعبة</label>
+                                <input type="text" id="gameTitle" placeholder="مثال: أسئلة مراجعة درس النباتات">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>الصف الدراسي</label>
+                                    <select id="gameGrade">
+                                        <option value="all">جميع الصفوف</option>
+                                        <option value="1">الصف الأول</option>
+                                        <option value="2">الصف الثاني</option>
+                                        <option value="3">الصف الثالث</option>
+                                        <option value="4">الصف الرابع</option>
+                                        <option value="5">الصف الخامس</option>
+                                        <option value="6">الصف السادس</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>المادة الدراسية</label>
+                                    <select id="gameSubject">
+                                        <option value="arabic">اللغة العربية</option>
+                                        <option value="math">الرياضيات</option>
+                                        <option value="science">العلوم</option>
+                                        <option value="english">اللغة الإنجليزية</option>
+                                        <option value="social">الدراسات الاجتماعية</option>
+                                        <option value="religion">التربية الدينية</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="game-creator-section">
+                            <h3>أسئلة اللعبة</h3>
+                            <div id="gameQuestionsContainer"></div>
+                        </div>
+                        <div class="game-creator-actions">
+                            <button class="btn btn-secondary" onclick="closeGameCreator()">إلغاء</button>
+                            <button class="btn btn-primary" onclick="saveInteractiveGame()">💾 حفظ اللعبة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نافذة الآلة الحاسبة -->
+            <div id="calculatorModal" class="calculator-modal hidden">
+                <div class="calculator-content">
+                    <div class="calculator-header">
+                        <h3>🔢 الآلة الحاسبة</h3>
+                        <button class="calculator-close" onclick="closeCalculator()">×</button>
+                    </div>
+                    <div class="calculator-body">
+                        <input type="text" id="calcDisplay" class="calc-display" readonly placeholder="0">
+                        <div class="calc-buttons">
+                            <!-- أزرار الآلة الحاسبة -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قائمة الإشعارات المنبثقة -->
+            <div id="toastContainer" class="toast-container"></div>
+
+            <!-- تأثير تحميل الشاشة -->
+            <div id="loadingOverlay" class="loading-overlay hidden">
+                <div class="loading-spinner"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js" defer></script>
+    <script src="app.min.js"></script>
+    <script>
+        // نظام التسجيل المستقل
+        document.addEventListener('DOMContentLoaded', function() {
+            var registerForm = document.getElementById('registerForm');
+            var registerBtn = document.getElementById('registerSubmitBtn');
+            
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    processRegistration();
+                });
+            }
+            
+            if (registerBtn) {
+                registerBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    processRegistration();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
